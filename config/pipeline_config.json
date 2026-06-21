@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "table_name": "customers",
+      "source_path": "data/raw/telco_customers.csv",
+      "format": "csv",
+      "load_type": "full",
+      "primary_key": ["customerID"],
+      "required_columns": [
+        "customerID",
+        "gender",
+        "tenure",
+        "Contract",
+        "MonthlyCharges",
+        "TotalCharges",
+        "Churn"
+      ],
+      "null_threshold_pct": 5,
+      "bronze_table": "data/bronze/customers",
+      "silver_table": "data/silver/customers"
+    }
+  ],
+  "gold_aggregates": [
+    {
+      "name": "churn_by_contract_type",
+      "source_table": "data/silver/customers",
+      "group_by": ["Contract"],
+      "output_table": "data/gold/churn_by_contract_type"
+    },
+    {
+      "name": "revenue_by_tenure_band",
+      "source_table": "data/silver/customers",
+      "group_by": ["tenure_band"],
+      "output_table": "data/gold/revenue_by_tenure_band"
+    }
+  ]
+}
